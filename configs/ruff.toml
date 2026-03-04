@@ -1,0 +1,30 @@
+# Ruff configuration for AI-governed Python projects.
+# Copy this file to your repo root.
+
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "W",    # pycodestyle warnings
+    "UP",   # pyupgrade
+    "S",    # bandit (security)
+    "B",    # bugbear
+    "A",    # builtins
+    "C4",   # comprehensions
+    "SIM",  # simplify
+]
+ignore = [
+    "S101",  # Allow assert in tests
+]
+
+[lint.isort]
+known-first-party = ["src"]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101", "S106"]

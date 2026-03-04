@@ -1,0 +1,37 @@
+# Pre-commit hooks for AI-governed repositories.
+# Copy this file to your repo root as .pre-commit-config.yaml
+# Then run: pre-commit install
+
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+        name: Detect secrets
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+        name: Validate YAML
+      - id: end-of-file-fixer
+        name: Fix EOF
+      - id: trailing-whitespace
+        name: Trim trailing whitespace
+      - id: check-merge-conflict
+        name: Check merge conflicts
+      - id: no-commit-to-branch
+        name: Prevent direct commits to main
+        args: ['--branch', 'main', '--branch', 'prd']
+      - id: check-added-large-files
+        name: Check large files
+        args: ['--maxkb=500']
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.1
+    hooks:
+      - id: ruff
+        name: Lint Python
+        args: ['--fix']
+      - id: ruff-format
+        name: Format Python

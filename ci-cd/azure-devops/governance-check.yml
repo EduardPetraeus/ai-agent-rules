@@ -1,0 +1,58 @@
+# Azure DevOps Pipeline: Governance Check
+# Validates CLAUDE.md governance rules on every PR.
+# Add this pipeline to your Azure DevOps project.
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  pythonVersion: '3.11'
+
+stages:
+  - stage: Governance
+    displayName: 'Governance Checks'
+    jobs:
+      - job: Validate
+        displayName: 'Validate CLAUDE.md'
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '$(pythonVersion)'
+            displayName: 'Set up Python'
+
+          - script: |
+              pip install ai-agent-rules
+            displayName: 'Install ai-agent-rules'
+
+          - script: |
+              ai-rules check
+            displayName: 'Validate CLAUDE.md'
+
+          - script: |
+              ai-rules check --drift
+            displayName: 'Check governance drift'
+
+          - script: |
+              ai-rules check --health
+            displayName: 'Calculate health score'
+
+          - script: |
+              ai-rules check --inheritance
+            displayName: 'Validate inheritance cascade'
+            condition: |
+              and(
+                succeeded(),
+                ne(variables['Build.Reason'], 'Schedule')
+              )

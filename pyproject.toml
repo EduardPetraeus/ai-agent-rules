@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-agent-rules"
+version = "0.1.0"
+description = "Governance framework for AI-assisted development. Constitutional CLAUDE.md inheritance, drift detection, health scoring, and CI gates."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Eduard Petraeus"},
+]
+keywords = ["ai", "governance", "claude", "cursor", "copilot", "windsurf", "rules", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+ai-rules = "ai_rules.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/EduardPetraeus/ai-agent-rules"
+Repository = "https://github.com/EduardPetraeus/ai-agent-rules"
+Issues = "https://github.com/EduardPetraeus/ai-agent-rules/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_rules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "S", "B", "A", "C4", "SIM"]
+ignore = ["S101", "B008"]  # S101: assert in tests, B008: typer.Option in defaults
+
+[tool.ruff.lint.isort]
+known-first-party = ["ai_rules"]
